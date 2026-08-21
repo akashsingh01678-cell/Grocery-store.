@@ -1,4 +1,4 @@
-# Native SSO Platform Matrix (Mobile)
+# Native SSO Platform Matrix for Social Media Apps (Mobile)
 
 | Area | iOS | Android |
 |---|---|---|
@@ -11,6 +11,10 @@
 | Failure handling | Fallback to interactive OIDC login | Fallback to interactive OIDC login |
 
 ## Constraints
-- Works only for explicitly trusted first-party apps.
+- Works only for explicitly trusted first-party social media apps in the same publisher ecosystem.
 - Artifact scope must be limited to SSO continuation/exchange purpose.
 - Access tokens must remain app-specific and short-lived.
+
+## Social Media App Notes
+- Use this pattern for app families such as a social feed app, messaging app, and creator app from the same company.
+- Do not apply this trust policy to unrelated third-party apps.

@@ -11,16 +11,18 @@
 - [ ] Replay detection for exchange artifact (`jti`/nonce)
 - [ ] Central revocation by `session_id` implemented
 - [ ] Audit logs for success/failure and anomaly signals implemented
+- [ ] Trusted-client policy restricted to same social media app family
 
 ## Test Matrix
 
 | Test ID | Scenario | Expected Result |
 |---|---|---|
-| E2E-01 | App A interactive login then App B silent sign-in | App B receives app-specific tokens without credential prompt |
-| E2E-02 | App B then App C silent sign-in chain | Each app receives distinct app-scoped tokens |
+| E2E-01 | Social Feed App interactive login then Social Messaging App silent sign-in | Social Messaging App receives app-specific tokens without credential prompt |
+| E2E-02 | Social Messaging App then Creator App silent sign-in chain | Each app receives distinct app-scoped tokens |
 | NEG-01 | Expired artifact submitted | `invalid_token`/`invalid_grant` |
 | NEG-02 | Artifact with wrong issuer/audience | Rejected with `invalid_token` |
 | NEG-03 | Untrusted app client attempts exchange | `unauthorized_client` |
+| NEG-09 | App outside social media allowlist attempts exchange | `unauthorized_client` |
 | NEG-04 | Tampered artifact signature | Rejected |
 | NEG-05 | Missing/invalid PKCE verifier | `invalid_request`/`invalid_grant` |
 | NEG-06 | Replay same artifact twice | Second attempt rejected and flagged |

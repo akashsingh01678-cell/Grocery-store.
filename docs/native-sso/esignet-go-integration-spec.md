@@ -1,7 +1,7 @@
 # eSignet Go Native SSO Integration Specification
 
 ## Scope
-Define backend behavior for accepting a shared mobile SSO artifact and issuing app-specific tokens.
+Define backend behavior for accepting a shared social-media mobile SSO artifact and issuing app-specific tokens.
 
 ## Endpoint
 `POST /oauth2/native-sso/exchange`
@@ -52,3 +52,8 @@ Log at minimum:
 ## Revocation/Logout
 - Revoke by `session_id` should invalidate all app-specific refresh tokens.
 - Logout in one app can trigger cross-app logout depending on policy.
+
+## Social Media Ecosystem Policy
+- Trusted clients must belong to the same social media publisher allowlist.
+- Each app (feed, messaging, creator, short-video, etc.) receives its own audience-bound tokens.
+- Token exchange must be denied for clients outside the approved social-media app family.
